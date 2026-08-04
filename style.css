@@ -1,0 +1,135 @@
+/*
+body {
+  background-color: gainsboro;
+  
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  width: 325px;
+  justify-content: center;
+}
+
+.sqr {
+  width: 30%;
+  aspect-ratio: 1/1;
+  border: 3px solid black;
+  font-size: 64px;
+  text-align: center;
+}
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #0f172a;       /* Dark background */
+  --text-main: #f8fafc;      /* Crisp white text */
+  --grid-line: #334155;      /* Slate grid border color */
+  --color-x: #ef4444;        /* Red for X */
+  --color-o: #3b82f6;        /* Blue for O */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  background: linear-gradient(to right, var(--color-x), var(--color-o));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#message {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  color: #94a3b8;
+}
+
+.board .table,
+.board .display {
+  display: none !important;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.sqr {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  border: 3px solid var(--grid-line);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+
+.sqr[id="0"],
+.sqr[id="1"],
+.sqr[id="2"] {
+  border-top: none;
+}
+
+.sqr[id="6"],
+.sqr[id="7"],
+.sqr[id="8"] {
+  border-bottom: none;
+}
+
+.sqr[id="0"],
+.sqr[id="3"],
+.sqr[id="6"] {
+  border-left: none;
+}
+
+.sqr[id="2"],
+.sqr[id="5"],
+.sqr[id="8"] {
+  border-right: none;
+}
+
+.sqr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sqr:active {
+  transform: scale(0.95);
+}
+
+.sqr.x-mark {
+  color: var(--color-x);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.sqr.o-mark {
+  color: var(--color-o);
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
